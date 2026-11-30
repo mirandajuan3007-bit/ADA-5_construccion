@@ -1,7 +1,5 @@
-package documento_antes;
-
 public class GestorInventario {
-
+    /*tenemos un codigo con dos tres clases peor tenemos 3 errores de las clases */
     public double calcularPrecioFinal(double precioBase, double porcentajeDescuento, boolean esClienteFrecuente) {
         if (precioBase < 0) {
             throw new IllegalArgumentException("El precio no puede ser negativo");
