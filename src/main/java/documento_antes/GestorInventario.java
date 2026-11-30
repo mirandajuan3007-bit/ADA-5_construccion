@@ -1,30 +1,29 @@
 package documento_antes;
 
 /**
- * Reglas de negocio básicas para la gestión de un inventario: cálculo del
- * precio de venta, verificación de disponibilidad y generación de códigos
- * de lote.
+ * se puede hacer rl calculo del
+ * precio de venta, verificacion de disponibilidad y generacion de codigos
+ * de lote
  *
- * <p>La clase no guarda estado, así que una misma instancia puede
- * reutilizarse en varias operaciones sin efectos secundarios.</p>
+ * <p>La clase no guarda estado</p>
  *
- * @author Juan Hernández Miranda
+ * @author Juan Hernandez
  * @version 1.1
  */
 public class GestorInventario {
 
-    /** Porcentaje adicional (5 %) que se descuenta a los clientes frecuentes. */
+    /** Porcentaje adicional 5 % que se descuenta a los clientes frecuentes*/
     private static final double DESCUENTO_CLIENTE_FRECUENTE = 0.05;
 
     /**
-     * Crea un gestor de inventario. No requiere configuración previa.
+     * creaa un gestor de invertario nio necesitasconfiguracion previa.
      */
     public GestorInventario() {
         // Sin estado que inicializar.
     }
 
     /**
-     * Calcula el precio que pagará el cliente después de aplicar los descuentos.
+     *calcula el prcio despues de agregar el descuento.
      *
      * <p>Primero se aplica el descuento promocional sobre el precio base y,
      * si el cliente es frecuente, se descuenta un 5 % adicional sobre el
@@ -32,14 +31,14 @@ public class GestorInventario {
      * Por ejemplo, 100 con 10 % y cliente frecuente da 85.5, no 85.</p>
      *
      * <p>El descuento se limita a [0, 100] porque un valor negativo
-     * encarecería el producto y uno mayor a 100 produciría precios negativos.</p>
+     * encareceria el producto y uno mayor a 100 produciria precios negativos.</p>
      *
-     * @param precioBase          precio de lista del producto; debe ser mayor o igual a 0
-     * @param porcentajeDescuento descuento promocional expresado en porcentaje, de 0 a 100
-     * @param esClienteFrecuente  {@code true} si el cliente tiene derecho al 5 % adicional
-     * @return el precio final a cobrar, nunca negativo
-     * @throws IllegalArgumentException si {@code precioBase} es negativo o si
-     *                                  {@code porcentajeDescuento} está fuera del rango [0, 100]
+     * @param precioBase         
+     * @param porcentajeDescuento 
+     * @param esClienteFrecuente  
+     * @return 
+     * @throws IllegalArgumentException 
+     *                                  
      */
     public double calcularPrecioFinal(double precioBase, double porcentajeDescuento, boolean esClienteFrecuente) {
         if (precioBase < 0) {
@@ -60,14 +59,14 @@ public class GestorInventario {
     /**
      * Indica si hay existencias suficientes para surtir un pedido.
      *
-     * <p>Un pedido puede surtirse cuando el stock alcanza exactamente la
-     * cantidad solicitada, ya que se vende todo lo disponible. Los datos
-     * inválidos (stock negativo o un pedido de cero o menos unidades) no
-     * lanzan excepción: se tratan como pedidos que no pueden surtirse.</p>
+     * <p>un pedido puede surtirse cuando el stock alcanza exactamente la
+     * cantidad solicitada, ya que se vende todo lo disponibl. Los datos
+     * invalidos (stoc negativo o un pedido de cero o menos unidades) no
+     * lanzan excepcion: se tratan como pedidos que no pueden surtirse.</p>
      *
-     * @param stockActual        unidades disponibles en almacén
+     * @param stockActual        unidades disponibles en almacen
      * @param cantidadSolicitada unidades que pide el cliente; debe ser mayor a 0
-     * @return {@code true} si el pedido es válido y {@code stockActual} es mayor o
+     * @return {@code true} si el pedido es valido y {@code stockActual} es mayor o
      *         igual a {@code cantidadSolicitada}; {@code false} en cualquier otro caso
      */
     public boolean hayStockSuficiente(int stockActual, int cantidadSolicitada) {
@@ -80,20 +79,20 @@ public class GestorInventario {
     /**
      * Genera el identificador de un lote con el formato {@code CATEGORIA-NUMERO}.
      *
-     * <p>La categoría se normaliza (sin espacios en los extremos y en
-     * mayúsculas) para que una misma categoría escrita de formas distintas
-     * produzca siempre el mismo código, por ejemplo
+     * <p>La categoria se normaliza (sin espacios en los extremos y en
+     * mayusculas) para que una misma categoria escrita de formas distintas
+     * produzca siempre el mismo codigo, por ejemplo
      * {@code " herramientas "} y {@code 12} producen {@code "HERRAMIENTAS-12"}.</p>
      *
-     * <p>Si no hay categoría, se devuelve {@code null} para indicar que no
-     * se pudo generar un código. Si el número de lote no es positivo, se lanza
-     * una excepción, porque los lotes se numeran desde 1.</p>
+     * <p>Si no hay categoria, se devuelve {@code null} para indicar que no
+     * se pudo generar un codigo
+     * </p>
      *
-     * @param categoria nombre de la categoría del producto; puede ser {@code null}
-     * @param numero    número consecutivo del lote; debe ser mayor a 0
-     * @return el código del lote normalizado, o {@code null} si la categoría
-     *         es {@code null}, está vacía o solo contiene espacios
-     * @throws IllegalArgumentException si la categoría es válida y {@code numero} es menor o igual a 0
+     * @param categoria 
+     * @param numero    numero consecutivo del lote; debe ser mayor a 0
+     * @return el codigo del lote normalizado, o {@code null} si la categoria
+     *         es {@code null}, esta vacia o solo contiene espacios
+     * @throws IllegalArgumentException si la categoria es valida y {@code numero} es menor o igual a 0
      */
     public String generarCodigoLote(String categoria, int numero) {
         if (categoria == null || categoria.isBlank()) {
